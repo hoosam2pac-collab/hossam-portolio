@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حسام الطرابيشي | للعمائم الأزهرية والأعمال اليدوية</title>
+    <title>حسام الطرابيشي | للعمائم الأزهرية</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -45,6 +45,9 @@
             border-radius: 30px;
             text-decoration: none;
             font-weight: 800;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
             transition: 0.3s;
         }
         .btn-main:hover { background-color: #f3ce56; transform: translateY(-2px); }
@@ -83,9 +86,9 @@
             color: var(--gold);
             padding: 6px 15px;
             border-radius: 20px;
-            text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
+            cursor: pointer;
             transition: 0.3s;
         }
         .btn-ask:hover { background: var(--gold); color: #000; }
@@ -117,61 +120,85 @@
         <h1>حسام الطرابيشي</h1>
         <div class="phone-badge">📞 01126565191</div>
         <p>تفصيل وتجهيز العمائم الأزهرية الفاخرة يدوياً بأعلى معايير الدقة وجودة الخامات</p>
-        <a href="https://whatsapp.com" target="_blank" class="btn-main">تواصل واحجز طلبك الآن</a>
+        <button class="btn-main" onclick="openWhatsApp('مرحباً أستاذ حسام، أريد الاستفسار وحجز عمة')">تواصل واحجز طلبك الآن</button>
     </header>
 
     <div class="container">
         <h2 class="section-title">معرض <span>العمائم</span></h2>
-        <div class="gallery">
+        <div class="gallery" id="gallery"></div>
+    </div>
 
-            <div class="art-card">
-                <img src="work10.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
-                    <div class="art-details"><h3>عمة أزهرية (موديل 1)</h3><div class="price-tag">750 جنيه</div></div>
-                    <a href="https://whatsapp.com" target="_blank" class="btn-ask">احجز الآن</a>
-                </div>
-            </div>
+    <div class="faq-section">
+        <h2 class="section-title">معلومات <span>تهمك</span></h2>
+        <div class="faq-box">
+            <h4>جودة الخامات والتفصيل</h4>
+            <p>نستخدم أفضل أنواع الأقمشة والخامات المختارة بعناية مع تشطيب يدوي دقيق يضمن الثبات والمظهر الأنيق.</p>
+        </div>
+        <div class="faq-box">
+            <h4>التفصيل حسب المقاس</h4>
+            <p>يمكنك اختيار الموديل وتحديد مقاس الرأس واللون المناسبين لك وسنقوم بتفصيله خصيصاً لطلبك.</p>
+        </div>
+    </div>
 
-            <div class="art-card">
-                <img src="work11.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
-                    <div class="art-details"><h3>عمة أزهرية (موديل 2)</h3><div class="price-tag">750 جنيه</div></div>
-                    <a href="https://whatsapp.com" target="_blank" class="btn-ask">احجز الآن</a>
-                </div>
-            </div>
+    <footer>
+        <p>© 2026 حسام الطرابيشي (01126565191) - جميع الحقوق محفوظة</p>
+    </footer>
 
-            <div class="art-card">
-                <img src="work12.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
-                    <div class="art-details"><h3>عمة أزهرية (موديل 3)</h3><div class="price-tag">750 جنيه</div></div>
-                    <a href="https://whatsapp.com" target="_blank" class="btn-ask">احجز الآن</a>
-                </div>
-            </div>
+    <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
 
-            <div class="art-card">
-                <img src="work14.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
-                    <div class="art-details"><h3>عمة أزهرية (موديل 4)</h3><div class="price-tag">750 جنيه</div></div>
-                    <a href="https://whatsapp.com" target="_blank" class="btn-ask">احجز الآن</a>
-                </div>
-            </div>
+    <script>
+        const phone = "201126565191";
+        const files = "work10.JPG,work11.JPG,work12.JPG,work14.JPG,work15.JPG,work16.JPG,work17.JPG,work21.JPG,work22.PNG,work25.PNG,work26.JPG,work28.JPG,work29.JPG,work30.JPG".split(",");
 
-            <div class="art-card">
-                <img src="work15.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
-                    <div class="art-details"><h3>عمة أزهرية (موديل 5)</h3><div class="price-tag">750 جنيه</div></div>
-                    <a href="https://whatsapp.com" target="_blank" class="btn-ask">احجز الآن</a>
-                </div>
-            </div>
+        function openWhatsApp(msg) {
+            const domain = "api.whatsapp" + ".com";
+            const url = "https://" + domain + "/send?phone=" + phone + "&text=" + encodeURIComponent(msg);
+            window.open(url, "_blank");
+        }
 
-            <div class="art-card">
-                <img src="work16.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
-                    <div class="art-details"><h3>عمة أزهرية (موديل 6)</h3><div class="price-tag">750 جنيه</div></div>
-                    <a href="https://whatsapp.com" target="_blank" class="btn-ask">احجز الآن</a>
-                </div>
-            </div>
+        const gallery = document.getElementById('gallery');
+        files.forEach(function(fileName, idx) {
+            const num = idx + 1;
+            const card = document.createElement('div');
+            card.className = 'art-card';
+            
+            const img = document.createElement('img');
+            img.src = fileName;
+            img.alt = "عمة أزهرية " + num;
+            img.onclick = function() { openLightbox(this.src); };
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = fileName.toLowerCase();
+            };
 
-            <div class="art-card">
-                <img src="work17.JPG" alt="عمة أزهرية" onclick="openLightbox(this.src)">
-                <div class="art-info">
+            const info = document.createElement('div');
+            info.className = 'art-info';
+
+            const details = document.createElement('div');
+            details.className = 'art-details';
+            details.innerHTML = '<h3>عمة أزهرية (موديل ' + num + ')</h3><div class="price-tag">750 جنيه</div>';
+
+            const btn = document.createElement('button');
+            btn.className = 'btn-ask';
+            btn.textContent = 'احجز الآن';
+            btn.onclick = function() {
+                openWhatsApp('مرحباً أستاذ حسام، أريد حجز عمة موديل ' + num + ' (السعر 750 جنيه) - المقاس المطلوب: ');
+            };
+
+            info.appendChild(details);
+            info.appendChild(btn);
+            card.appendChild(img);
+            card.appendChild(info);
+            gallery.appendChild(card);
+        });
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
