@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hossam Azhar | معرض الأعمال</title>
+    <title>حسام الطرابيشي | معرض الأعمال</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -22,7 +22,19 @@
             background: radial-gradient(circle at center, #1f1c14 0%, #0d0d0d 75%);
             border-bottom: 1px solid #262626;
         }
-        header h1 { font-size: 2.6rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 10px; }
+        header h1 { font-size: 2.6rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; }
+        .phone-badge {
+            display: inline-block;
+            background: #1c1a14;
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 25px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            direction: ltr;
+        }
         header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 25px; }
         
         .btn-main {
@@ -102,9 +114,10 @@
 <body>
 
     <header>
-        <h1>HOSSAM AZHAR</h1>
-        <p>فنون الرسم الاحترافي والتصميمات المخصصة بأعلى معايير الدقة والتعقيم</p>
-        <a href="https://wa.meً، أريد الاستفسار وحجز موعد" target="_blank" class="btn-main">تواصل واحجز موعدك الآن</a>
+        <h1>حسام الطرابيشي</h1>
+        <div class="phone-badge">📞 01126565191</div>
+        <p>تصميمات وأعمال يدوية احترافية مخصصة بأعلى معايير الدقة والجودة</p>
+        <a id="main-wa" href="#" target="_blank" class="btn-main">تواصل واحجز طلبك الآن</a>
     </header>
 
     <div class="container">
@@ -115,17 +128,17 @@
     <div class="faq-section">
         <h2 class="section-title">معلومات <span>تهمك</span></h2>
         <div class="faq-box">
-            <h4>التعقيم والأمان</h4>
-            <p>نستخدم أدوات معقمة ومغلفة تُفتح أمام العميل لمرة واحدة فقط لضمان أعلى درجات الأمان.</p>
+            <h4>جودة الخامات والتنفيذ</h4>
+            <p>نستخدم أفضل الخامات المختارة بعناية مع تشطيب يدوي دقيق يضمن المتانة والمظهر الأنيق.</p>
         </div>
         <div class="faq-box">
-            <h4>التصميمات الخاصة</h4>
-            <p>يمكنك إرسال أي فكرة أو رسمة وسنقوم بتعديلها وتجهيزها لتناسب ذوقك ومقاسك بدقة.</p>
+            <h4>التفصيل حسب المقاس</h4>
+            <p>يمكنك اختيار التصميم وتحديد المقاس واللون المناسبين لك وسنقوم بتنفيذه خصيصاً لطلبك.</p>
         </div>
     </div>
 
     <footer>
-        <p>© 2026 Hossam Azhar - جميع الحقوق محفوظة</p>
+        <p>© 2026 حسام الطرابيشي (01126565191) - جميع الحقوق محفوظة</p>
     </footer>
 
     <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
@@ -135,21 +148,27 @@
     <script>
         const whatsappNumber = "201126565191"; 
         const defaultPrice = "750 جنيه";
-        const files = "8.JPG,9.JPG,work10.JPG,work11.JPG,work12.JPG,work14.JPG,work15.JPG,work16.JPG,work17.JPG,work21.JPG,work22.PNG,work25.PNG,work26.JPG,work28.JPG,work29.JPG,work30.JPG".split(",");
+        const files = "work10.JPG,work11.JPG,work12.JPG,work14.JPG,work15.JPG,work16.JPG,work17.JPG,work21.JPG,work22.PNG,work25.PNG,work26.JPG,work28.JPG,work29.JPG,work30.JPG".split(",");
+
+        const mainMsg = encodeURIComponent("مرحباً أستاذ حسام، أريد الاستفسار وحجز طلب");
+        document.getElementById('main-wa').href = https://whatsapp.com{whatsappNumber}&text=${mainMsg};
 
         const gallery = document.getElementById('gallery');
         files.forEach((fileName, idx) => {
             const displayNum = idx + 1;
+            const itemMsg = encodeURIComponent(`مرحباً أستاذ حسام، أريد حجز التصميم رقم #${displayNum} (سعر ${defaultPrice})\n- المقاس المطلوب: \n- اللون / التفاصيل: `);
+            const waLink = https://whatsapp.com{whatsappNumber}&text=${itemMsg};
+
             const card = document.createElement('div');
             card.className = 'art-card';
             card.innerHTML = `
-                <img src="${fileName}" onerror="this.onerror=null; this.src='${fileName.toLowerCase()}';" alt="عمل فني ${displayNum}" onclick="openLightbox(this.src)">
+                <img src="${fileName}" onerror="this.onerror=null; this.src='${fileName.toLowerCase()}';" alt="عمل يدوي ${displayNum}" onclick="openLightbox(this.src)">
                 <div class="art-info">
                     <div class="art-details">
                         <h3>تصميم مخصص #${displayNum}</h3>
                         <div class="price-tag">${defaultPrice}</div>
                     </div>
-                    <a href="https://wa.me{whatsappNumber}?text=مرحباً، أريد حجز التصميم رقم ${displayNum} (سعر ${defaultPrice})" target="_blank" class="btn-ask">احجز الآن</a>
+                    <a href="${waLink}" target="_blank" class="btn-ask">احجز الآن</a>
                 </div>
             `;
             gallery.appendChild(card);
