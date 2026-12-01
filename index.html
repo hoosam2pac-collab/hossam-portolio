@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hossam Azhar | معرض الأعمال</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #171717;
+            --gold: #d4af37;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        
+        header {
+            text-align: center;
+            padding: 70px 20px 50px;
+            background: radial-gradient(circle at center, #1f1c14 0%, #0d0d0d 75%);
+            border-bottom: 1px solid #262626;
+        }
+        header h1 { font-size: 2.6rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; margin-bottom: 10px; }
+        header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 25px; }
+        
+        .btn-main {
+            display: inline-block;
+            background-color: var(--gold);
+            color: #000;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+        .btn-main:hover { background-color: #f3ce56; transform: translateY(-2px); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+        .section-title { text-align: center; font-size: 1.9rem; margin-bottom: 35px; color: #fff; }
+        .section-title span { color: var(--gold); }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+        .art-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #262626;
+            transition: 0.3s;
+        }
+        .art-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .art-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            cursor: pointer;
+            display: block;
+        }
+        .art-info { padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .art-details h3 { font-size: 1rem; color: #eee; margin-bottom: 3px; }
+        .price-tag { color: var(--gold); font-weight: 800; font-size: 1.05rem; }
+        
+        .btn-ask {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-ask:hover { background: var(--gold); color: #000; }
+
+        .faq-section { background: #121212; padding: 50px 20px; border-top: 1px solid #222; }
+        .faq-box {
+            max-width: 800px;
+            margin: 0 auto 15px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid var(--gold);
+        }
+        .faq-box h4 { color: var(--gold); margin-bottom: 5px; }
+        .faq-box p { color: var(--text-muted); font-size: 0.95rem; }
+
+        footer { text-align: center; padding: 30px 20px; color: #666; font-size: 0.9rem; border-top: 1px solid #1f1f1f; }
+        
+        .lightbox {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .lightbox img { max-width: 90%; max-height: 85%; border-radius: 10px; border: 2px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HOSSAM AZHAR</h1>
+        <p>فنون الرسم الاحترافي والتصميمات المخصصة بأعلى معايير الدقة والتعقيم</p>
+        <a id="main-wa" href="#" target="_blank" class="btn-main">تواصل واحجز موعدك الآن</a>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">معرض <span>الأعمال</span></h2>
+        <div class="gallery" id="gallery"></div>
+    </div>
+
+    <div class="faq-section">
+        <h2 class="section-title">معلومات <span>تهمك</span></h2>
+        <div class="faq-box">
+            <h4>التعقيم والأمان</h4>
+            <p>نستخدم أدوات معقمة ومغلفة تُفتح أمام العميل لمرة واحدة فقط لضمان أعلى درجات الأمان.</p>
+        </div>
+        <div class="faq-box">
+            <h4>التصميمات الخاصة</h4>
+            <p>يمكنك إرسال أي فكرة أو رسمة وسنقوم بتعديلها وتجهيزها لتناسب ذوقك ومقاسك بدقة.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Hossam Azhar - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
+
+    <script>
+        const whatsappNumber = "201126565191"; 
+        const defaultPrice = "750 جنيه";
+        const imageNumbers =;
+
+        document.getElementById('main-wa').href = https://wa.me{whatsappNumber}?text=مرحباً، أريد الاستفسار وحجز موعد;
+
+        function tryNextExt(img, num, step) {
+            const exts = ['JPG', 'png', 'PNG'];
+            if (step < exts.length) {
+                img.onerror = function() { tryNextExt(this, num, step + 1); };
+                img.src = work${num}.${exts[step]};
+            } else {
+                img.closest('.art-card').style.display = 'none';
+            }
+        }
+
+        const gallery = document.getElementById('gallery');
+        imageNumbers.forEach((num, idx) => {
+            const displayNum = idx + 1;
+            const card = document.createElement('div');
+            card.className = 'art-card';
+            card.innerHTML = `
+                <img src="work${num}.jpg" onerror="tryNextExt(this, ${num}, 0)" alt="عمل فني ${displayNum}" onclick="openLightbox(this.src)">
+                <div class="art-info">
+                    <div class="art-details">
+                        <h3>تصميم مخصص #${displayNum}</h3>
+                        <div class="price-tag">${defaultPrice}</div>
+                    </div>
+                    <a href="https://wa.me{whatsappNumber}?text=مرحباً، أريد حجز التصميم رقم ${displayNum} (سعر ${defaultPrice})" target="_blank" class="btn-ask">احجز الآن</a>
+                </div>
+            `;
+            gallery.appendChild(card);
+        });
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display='flex';
+        }
+    </script>
+
+</body>
+</html>
