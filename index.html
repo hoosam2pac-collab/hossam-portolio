@@ -104,7 +104,7 @@
     <header>
         <h1>HOSSAM AZHAR</h1>
         <p>فنون الرسم الاحترافي والتصميمات المخصصة بأعلى معايير الدقة والتعقيم</p>
-        <a id="main-wa" href="#" target="_blank" class="btn-main">تواصل واحجز موعدك الآن</a>
+        <a href="https://wa.meً، أريد الاستفسار وحجز موعد" target="_blank" class="btn-main">تواصل واحجز موعدك الآن</a>
     </header>
 
     <div class="container">
@@ -135,12 +135,10 @@
     <script>
         const whatsappNumber = "201126565191"; 
         const defaultPrice = "750 جنيه";
-        const imageNumbers =;
-
-        document.getElementById('main-wa').href = https://wa.me{whatsappNumber}?text=مرحباً، أريد الاستفسار وحجز موعد;
+        const imageList = "8,9,10,11,12,14,15,16,17,21,22,25,26,28,29,30".split(",");
 
         function tryNextExt(img, num, step) {
-            const exts = ['JPG', 'png', 'PNG'];
+            const exts = "JPG,png,PNG".split(",");
             if (step < exts.length) {
                 img.onerror = function() { tryNextExt(this, num, step + 1); };
                 img.src = work${num}.${exts[step]};
@@ -150,7 +148,7 @@
         }
 
         const gallery = document.getElementById('gallery');
-        imageNumbers.forEach((num, idx) => {
+        imageList.forEach((num, idx) => {
             const displayNum = idx + 1;
             const card = document.createElement('div');
             card.className = 'art-card';
@@ -174,3 +172,4 @@
     </script>
 
 </body>
+</html>
