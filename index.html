@@ -135,25 +135,15 @@
     <script>
         const whatsappNumber = "201126565191"; 
         const defaultPrice = "750 جنيه";
-        const imageList = "8,9,10,11,12,14,15,16,17,21,22,25,26,28,29,30".split(",");
-
-        function tryNextExt(img, num, step) {
-            const exts = "JPG,png,PNG".split(",");
-            if (step < exts.length) {
-                img.onerror = function() { tryNextExt(this, num, step + 1); };
-                img.src = work${num}.${exts[step]};
-            } else {
-                img.closest('.art-card').style.display = 'none';
-            }
-        }
+        const files = "8.JPG,9.JPG,work10.JPG,work11.JPG,work12.JPG,work14.JPG,work15.JPG,work16.JPG,work17.JPG,work21.JPG,work22.PNG,work25.PNG,work26.JPG,work28.JPG,work29.JPG,work30.JPG".split(",");
 
         const gallery = document.getElementById('gallery');
-        imageList.forEach((num, idx) => {
+        files.forEach((fileName, idx) => {
             const displayNum = idx + 1;
             const card = document.createElement('div');
             card.className = 'art-card';
             card.innerHTML = `
-                <img src="work${num}.jpg" onerror="tryNextExt(this, ${num}, 0)" alt="عمل فني ${displayNum}" onclick="openLightbox(this.src)">
+                <img src="${fileName}" onerror="this.onerror=null; this.src='${fileName.toLowerCase()}';" alt="عمل فني ${displayNum}" onclick="openLightbox(this.src)">
                 <div class="art-info">
                     <div class="art-details">
                         <h3>تصميم مخصص #${displayNum}</h3>
