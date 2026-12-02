@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://sitemaps.org"/schemas/sitemap/0.9">
   <url>
-    <loc>https://github.io</loc>
+<loc>https://hoosam2pac-collab.github.io/hossam-porfolio/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-</urls
+</urlset>
