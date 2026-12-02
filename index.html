@@ -147,8 +147,23 @@
     </div>
 
     <footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button onclick="goLink('store')" style="background: #d4af37; color: #000; border: none; padding: 10px 22px; border-radius: 25px; font-weight: 800; cursor: pointer; font-family: 'Cairo', sans-serif;">🛍️ زيارة المتجر الإلكتروني</button>
+            <button onclick="goLink('fb')" style="background: #1877f2; color: #fff; border: none; padding: 10px 22px; border-radius: 25px; font-weight: 800; cursor: pointer; font-family: 'Cairo', sans-serif;">📘 صفحتنا على فيسبوك</button>
+            <button onclick="openWhatsApp('مرحباً أستاذ حسام، أريد الاستفسار عن العمائم الأزهرية')" style="background: #25d366; color: #fff; border: none; padding: 10px 22px; border-radius: 25px; font-weight: 800; cursor: pointer; font-family: 'Cairo', sans-serif;">💬 تواصل عبر واتساب</button>
+        </div>
         <p>© 2026 حسام الطرابيشي (01126565191) - جميع الحقوق محفوظة</p>
     </footer>
+
+    <script>
+        function goLink(type) {
+            if (type === 'store') {
+                window.open("https://" + "hoosam2pac-collab.github.io" + "/hossam-azhar-turbans/", "_blank");
+            } else if (type === 'fb') {
+                window.open("https://" + ":facebook.com" + "/profile.php?id=100022660331513", "_blank");
+            }
+        }
+    </script>
 
     <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
         <img id="lightbox-img" src="">
